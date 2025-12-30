@@ -1,65 +1,19 @@
-#!/usr/bin/env python
 import sys
-import warnings
+import os
 
-from datetime import datetime
+# Ensure the 'src' directory is in the path
+sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
 from agenticrag.crew import Agenticrag
 
-
-warnings.filterwarnings("ignore", category=SyntaxWarning, module="pysbd")
-
-# This main file is intended to be a way for you to run your
-# crew locally, so refrain from adding unnecessary logic into this file.
-# Replace with inputs you want to test with, it will automatically
-# interpolate any tasks and agents information
-
 def run():
-    """
-    Run the crew.
-    """
+    # The 'question' key must exist here because it's in your YAML
     inputs = {
-        'question': 'What is diffrential transformer?'
-    }
+    'question': 'According to the provided PDF about transformers, what are the specific results of the differential transformer experiment?',
+    'topic': 'Differential Transformers'
+}
+    Agenticrag().crew().kickoff(inputs=inputs)
+
+if __name__ == "__main__":
+    run()
     
-    try:
-        Agenticrag().crew().kickoff(inputs={"question":"What is AI?"})
-    except Exception as e:
-        raise Exception(f"An error occurred while running the crew: {e}")
-
-
-def train():
-    """
-    Train the crew for a given number of iterations.
-    """
-    inputs = {
-        'question': 'What is diffrential transformer?'
-    }
-    try:
-        Agenticrag().crew().train(n_iterations=int(sys.argv[1]), filename=sys.argv[2], inputs=inputs)
-
-    except Exception as e:
-        raise Exception(f"An error occurred while training the crew: {e}")
-
-def replay():
-    """
-    Replay the crew execution from a specific task.
-    """
-    try:
-        Agenticrag().crew().replay(task_id=sys.argv[1])
-
-    except Exception as e:
-        raise Exception(f"An error occurred while replaying the crew: {e}")
-
-def test():
-    """
-    Test the crew execution and returns the results.
-    """
-    inputs = {
-        'question': 'What is diffrential transformer?'
-    }
-    try:
-        Agenticrag().crew().test(n_iterations=int(sys.argv[1]), openai_model_name=sys.argv[2], inputs=inputs)
-
-    except Exception as e:
-        raise Exception(f"An error occurred while testing the crew: {e}")

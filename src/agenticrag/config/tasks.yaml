@@ -16,7 +16,7 @@ retriever_task :
     Based on the response from the router task extract information for the question {question} with the help of the respective tool.
     Use the web_serach_tool to retrieve information from the web in case the router task output is 'websearch'.
     Use the rag_tool to retrieve information from the vectorstore in case the router task output is 'vectorstore'.
-    otherwise generate the output basedob your own knowledge in case the router task output is 'generate
+    otherwise generate the output based on your own knowledge in case the router task output is 'generate
   expected_output: >
     You should analyse the output of the 'router_task'
     If the response is 'websearch' then use the web_search_tool to retrieve information from the web.
