@@ -17,7 +17,6 @@ os.environ["OPENAI_API_BASE"] = "http://localhost:11434/v1"
 
 @CrewBase
 class Agenticrag():
-    # Fix: Use paths relative to this file location
     agents_config = 'config/agents.yaml'
     tasks_config = 'config/tasks.yaml'
 
